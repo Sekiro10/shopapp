@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import '../themes/app_theme.dart';
 
 class CustomImagePicker extends StatefulWidget {
   final Function(String?) onImageSelected;
@@ -52,13 +53,11 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
   }
 
   void _showImageSourceDialog() {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? Colors.white : Colors.black87;
-    final bgColor = isDark ? const Color(0xFF2B2D3B) : Colors.white;
+    final colors = context.colors;
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: bgColor,
+      backgroundColor: colors.cardBackground,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -73,13 +72,13 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
-                  color: textColor,
+                  color: colors.primaryText,
                 ),
               ),
               const SizedBox(height: 20),
               ListTile(
                 leading: const Icon(Icons.photo_camera, color: Colors.blue),
-                title: Text('Camera', style: TextStyle(color: textColor)),
+                title: Text('Camera', style: TextStyle(color: colors.primaryText)),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.camera);
@@ -87,7 +86,7 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
               ),
               ListTile(
                 leading: const Icon(Icons.photo_library, color: Colors.green),
-                title: Text('Gallery', style: TextStyle(color: textColor)),
+                title: Text('Gallery', style: TextStyle(color: colors.primaryText)),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.gallery);
@@ -96,7 +95,7 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
               if (_imagePath != null)
                 ListTile(
                   leading: const Icon(Icons.delete, color: Colors.red),
-                  title: Text('Remove Image', style: TextStyle(color: textColor)),
+                  title: Text('Remove Image', style: TextStyle(color: colors.primaryText)),
                   onTap: () {
                     Navigator.pop(context);
                     setState(() {
@@ -135,7 +134,6 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
         ),
       );
     } else {
-      // For mobile:
       return ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: SizedBox(
@@ -154,11 +152,7 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final borderColor = isDark ? Colors.grey.shade700 : Colors.grey.shade500;
-    final backgroundColor = isDark ? const Color(0xFF2B2D3B) : Colors.grey.shade50;
-    final iconColor = isDark ? Colors.grey.shade400 : Colors.grey.shade500;
-    final textColor = isDark ? Colors.grey.shade300 : Colors.grey.shade600;
+    final colors = context.colors;
 
     return GestureDetector(
       onTap: _showImageSourceDialog,
@@ -167,8 +161,8 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: borderColor),
-          color: backgroundColor,
+          border: Border.all(color: colors.border),
+          color: colors.imagePlaceholder,
         ),
         child: _imagePath != null
             ? Stack(
@@ -196,13 +190,13 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
             Icon(
               Icons.add_photo_alternate_outlined,
               size: 60,
-              color: iconColor,
+              color: colors.iconPlaceholder,
             ),
             const SizedBox(height: 12),
             Text(
               'Tap to add image',
               style: TextStyle(
-                color: textColor,
+                color: colors.secondaryText,
                 fontSize: 16,
               ),
             ),

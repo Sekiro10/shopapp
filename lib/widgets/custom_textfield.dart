@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../themes/app_theme.dart';
 
 class CustomTextfield extends StatelessWidget {
   final String textHint;
@@ -23,17 +24,13 @@ class CustomTextfield extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    final fillColor = isDark ? const Color(0xFF2B2D3B) : Colors.grey.shade100;
-    final textColor = isDark ? Colors.white70 : Colors.black87;
-    final borderColor = isDark ? Colors.grey.shade700 : Colors.grey.shade400;
+    final colors = context.colors;
 
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
       maxLines: maxLines,
-      style: TextStyle(color: textColor),
+      style: TextStyle(color: colors.primaryText),
       validator: validator,
       inputFormatters: keyboardType == TextInputType.number ||
           keyboardType == const TextInputType.numberWithOptions(decimal: true)
@@ -41,18 +38,18 @@ class CustomTextfield extends StatelessWidget {
           : null,
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: isDark ? Colors.grey.shade300 : Colors.grey.shade700),
+        labelStyle: TextStyle(color: colors.secondaryText),
         hintText: textHint,
-        hintStyle: TextStyle(color: isDark ? Colors.grey.shade500 : Colors.grey.shade600),
+        hintStyle: TextStyle(color: colors.secondaryText),
         prefixIcon: prefixIcon != null
-            ? Icon(prefixIcon, color: isDark ? Colors.grey.shade400 : Colors.grey)
+            ? Icon(prefixIcon, color: colors.iconPlaceholder)
             : null,
         filled: true,
-        fillColor: fillColor,
+        fillColor: colors.imagePlaceholder,
         contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: borderColor),
+          borderSide: BorderSide(color: colors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

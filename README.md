@@ -1,16 +1,25 @@
 # shopapp
 
-A new Flutter project.
+Storekeeper App
 
-## Getting Started
+A simple yet powerful inventory management app that helps users manage their store products locally add, view, edit, and delete product items with ease.
+Built using Flutter and Sqflite (SQLite database), the app also supports native camera integration for capturing or uploading product images.
 
-This project is a starting point for a Flutter application.
+📱 Features
 
-A few resources to get you started if this is your first Flutter project:
+✅ Local Database (SQLite) — Store and retrieve products efficiently using sqflite.
+✅ Full CRUD Operations — Create, Read, Update, and Delete product entries seamlessly.
+✅ Native Camera Integration — Capture or upload product images directly from the app.
+✅ Responsive UI — Clean, user-friendly interface inspired by modern design principles.
+✅ Offline-First — Works fully offline with local data persistence.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+🧩 Tech Stack
+Category	Tools / Frameworks
+Frontend	Flutter
+Database	Sqflite (SQLite)
+State Management	Riverpod
+Image Handling	ImagePicker (Camera & Gallery)
+UI/UX	Material Design, Lottie animations
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+🎥 Demo App: https://appetize.io/app/b_xxfaxpbdeiym23qvg2hvifngdq
+
